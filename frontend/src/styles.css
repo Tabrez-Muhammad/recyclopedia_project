@@ -1,0 +1,69 @@
+
+:root{
+  --gradient-bg: linear-gradient(135deg,#70e000,#ffffff);
+}
+*{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+.app{min-height:100vh;background:var(--gradient-bg);transition:background .5s;}
+.header{padding:28px 40px; font-size:36px; font-weight:700; color:white; background:linear-gradient(135deg,#2fa84f,#8fe08a); position:sticky; top:0; z-index:10; border-bottom:1px solid rgba(255,255,255,0.08);}
+.header .title{color:white; text-transform:capitalize;}
+.container{max-width:1200px;margin:40px auto;padding:20px;}
+.description-wrap{
+  display:flex; justify-content:center; align-items:center; height:80vh; position:relative; overflow:hidden;
+}
+.description-block{
+  width:90%; max-width:1600px; height:760px; background:rgba(255,255,255,0.55);
+  backdrop-filter: blur(6px);
+  border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.12);
+  display:flex; flex-direction:column; padding:40px; transition:backdrop-filter .3s, transform .3s;
+}
+/* extra blurred background */
+.description-wrap::before{
+  content:"";
+  position:absolute; inset:-10% -20% -10% -20%;
+  background:linear-gradient(120deg, rgba(255,255,255,0.18), rgba(240,255,240,0.06));
+  filter: blur(28px);
+  z-index:0;
+}
+/* blur increases on scroll using CSS variable set by JS */
+:root{
+  --scrollY:0;
+}
+.description-block{
+  backdrop-filter: blur(calc(6px + var(--scrollY) * 0.02px));
+  transform: translateY(calc(var(--scrollY) * 0.02px));
+  z-index:1;
+}
+.get-started{margin-top:auto; align-self:flex-end;}
+.btn{
+  background:#fff; padding:12px 18px; border-radius:10px; cursor:pointer; font-weight:600;
+  box-shadow:0 6px 18px rgba(0,0,0,0.12); border:none;
+}
+
+/* Login styles */
+.login-wrap{max-width:420px;margin:60px auto; background:rgba(255,255,255,0.85); padding:22px; border-radius:12px; box-shadow:0 12px 40px rgba(0,0,0,0.12);}
+.google-btn{display:flex; align-items:center; justify-content:center; gap:10px; background:#fff; padding:12px; border-radius:10px; cursor:pointer; border:1px solid #e4e4e4;}
+.input{width:100%; padding:10px; margin-top:12px; border-radius:8px; border:1px solid #ddd;}
+
+/* Flip animation for personal->username */
+.flip-card{perspective:1000px;}
+.flip-inner{transition: transform 0.8s; transform-style:preserve-3d; position:relative;}
+.flip-inner.flipped{transform: rotateX(180deg);}
+.flip-front, .flip-back{backface-visibility:hidden; position:relative;}
+.flip-back{transform: rotateX(180deg); position:absolute; inset:0;}
+
+/* Dashboard & sidebar */
+.dashboard{display:flex; min-height:80vh;}
+.sidebar{width:72px; background:rgba(255,255,255,0.08); backdrop-filter: blur(6px); display:flex; flex-direction:column; align-items:center; padding:12px 6px; gap:18px;}
+.sidebar .icon{width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:8px; cursor:pointer;}
+.content{flex:1; padding:24px;}
+.topbar{display:flex; justify-content:flex-end; gap:12px; align-items:center;}
+.search-input{padding:8px 12px; width:320px; border-radius:8px; border:1px solid #ddd;}
+
+/* Search results */
+.result-card{background:#fff; padding:14px; border-radius:8px; margin-top:16px;}
+.photo{max-width:320px; cursor:pointer; border-radius:8px; box-shadow:0 8px 18px rgba(0,0,0,0.12);}
+.retailers{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px;}
+.retail{background:#fff; padding:12px; border-radius:8px;}
+
+/* small */
+.footer{padding:20px; text-align:center; color:#fff; opacity:0.8;}
